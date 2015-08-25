@@ -6,7 +6,7 @@
 
 2. [OpenMVG](https://github.com/openMVG/openMVG) output is supported by *OpenMVS*. At the building stage make sure to point the CMake tool to the *OpenMVG* installation folder so that the interface to convert a project from *OpenMVG* to *OpenMVS* is build.
 
-The input camera poses should contain full calibration: intrinsics and extrinsics. The instrinsics are represented as a standard calibration matrix **K** composed of the focal-lengths **fx** and **fy** and the principal point **cx** and **cy**. **K** values can be in pixes, but in order to more generic to the input images, it should be normalize by 1/MAX(width,height) of the corresponding image. Using a normalized **K** matrix, makes the project immune to possible manual re-scaling of the images after the *SfM* process. The extrinsics represent a pose using a rotation matrix **R** and a position **C**. In order to project a 3D point **X** from word coordinates to image coordinates **K*R(X-C)** is used.
+The input camera poses should contain full calibration: intrinsics and extrinsics. The instrinsics are represented as a standard calibration matrix **K** composed of the focal-lengths **fx** and **fy** and the principal point **cx** and **cy**. **K** values can be in pixes, but in order to more generic to the input images, it should be normalize by *1/MAX(width,height)* of the corresponding image. Using a normalized **K** matrix, makes the project immune to possible manual re-scaling of the images after the *SfM* process. The extrinsics represent a pose using a rotation matrix **R** and a position **C**. In order to project a 3D point **X** from word coordinates to image coordinates **K*R(X-C)** is used.
 
 *OpenMVS* supports central and non-central cameras. In order to accomplish this, the following structure is used:
 
@@ -23,7 +23,7 @@ The camera poses are represented by two arrays of **Platform** and **Image** str
 
 The array of platforms contains one element for each camera (central or non-central) used in the project. A **Platform** is represented by two arrays of **Camera** and **Pose** structures. The array of cameras contains only one camera in the case of a central camera, or multiple cameras for representing a non-central camera. For the non-central case, each camera should contain along with the camera matrix also the pose relative to the platform.
 
-The array of images contains one element for each undistorted image contained by the project. An **Image** contains the image file name, plus three IDs representing the *platformID*, *camraID* and *poseID* indices into the corresponding platform, camera and pose arrays. Images with missing calibration can be representing by filling **poseID** with NO_ID special value.
+The array of images contains one element for each undistorted image contained by the project. An **Image** contains the image file name, plus three IDs representing the *platformID*, *camraID* and *poseID* indices into the corresponding platform, camera and pose arrays. Images with missing calibration can be representing by filling *poseID* with *NO_ID* special value.
 
 The sparse point-cloud is represented as an array of points, each one containing the position, the list of image IDs seeing it, and optionally the color and normal.
 
