@@ -11,7 +11,7 @@
 
 ## Build
 
-See the [[building|Building]]] page.
+See the [[building|Building]] page.
 
 ## License
 
