@@ -1,0 +1,17 @@
+# OpenMVS: open Multi-View Stereo reconstruction library
+
+## Introduction
+
+[OpenMVS (Multi-View Stereo)](https://github.com/cdcseacave/openMVS) is a library for computer-vision scientists and especially targeted to the Multi-View Stereo reconstruction community.
+
+## Build
+
+See [BUILD](https://github.com/cdcseacave/openMVS/blob/master/BUILD.md) build tutorial file
+
+## License
+
+See [AGPL](https://github.com/cdcseacave/openMVS/blob/master/COPYRIGHT.md) copyright file
+
+## Contact
+
+openmvs[AT]googlegroups.com
