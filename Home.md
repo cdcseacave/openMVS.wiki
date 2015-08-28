@@ -15,7 +15,7 @@ See the [[building|Building]] page.
 
 ## License
 
-See the [AGPL](https://github.com/cdcseacave/openMVS/blob/master/COPYRIGHT.md) copyright file.
+See the [copyright](https://github.com/cdcseacave/openMVS/blob/master/COPYRIGHT.md) file.
 
 ## Contact
 
