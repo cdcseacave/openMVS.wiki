@@ -8,7 +8,7 @@ After reconstructing the scene, OpenMVG will generate by default the `sfm_data.j
 InterfaceOpenMVG2 -i sfm_data.json -o scene.mvs
 ```
 
-To import a scene reconstructed by OpenMVG using the old interface, composed by an image list `images.txt` and the reconstructed scene `scene.baf`, run the following:
+To import a scene reconstructed by OpenMVG using the old BAF ASCII interface, composed by an image list `images.txt` and the reconstructed scene `scene.baf`, run the following:
 
 ```
 InterfaceOpenMVG -i scene.baf -l images.txt -o scene.mvs
@@ -26,7 +26,7 @@ If there are missing scene parts, the dense reconstruction module can recover th
 DensifyPointCloud scene.mvs
 ```
 
-The obtained dense point-cloud (please not the vertex colors are roughly estimated only for visualization, they do not contribute farther down the pipeline):
+The obtained dense point-cloud (please note the vertex colors are roughly estimated only for visualization, they do not contribute farther down the pipeline):
 
 ![dense point-cloud](https://github.com/cdcseacave/openMVS_sample/blob/master/scene_dense.jpg)
 
