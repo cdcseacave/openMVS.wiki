@@ -1,4 +1,7 @@
-# OpenMVS: open Multi-View Stereo reconstruction library
+![logo](http://cdcseacave.github.io/openMVS/images/logo.png)
+
+# OpenMVS
+**open Multi-View Stereo reconstruction library**
 
 ## Introduction
 
