@@ -42,6 +42,19 @@ The obtained mesh:
 
 ![rough mesh](https://github.com/cdcseacave/openMVS_sample/blob/master/scene_dense_mesh.jpg)
 
+## Mesh Refinement (optional)
+
+The mesh obtained either from the sparse or dense point-cloud can be further refined to recover all fine details or even bigger missing parts. Next the rough mesh obtained only from the sparse point-cloud is refined:
+
+```
+RefineMesh scene_mesh.mvs
+```
+
+The mesh before and after refinement:
+
+![rough mesh](https://github.com/cdcseacave/openMVS_sample/blob/master/scene_mesh.jpg)
+![refined mesh](https://github.com/cdcseacave/openMVS_sample/blob/master/scene_mesh_refine.jpg)
+
 ## Mesh Texturing
 
 The mesh obtained in the previous steps is used as the input of the mesh texturing module:
