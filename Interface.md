@@ -25,7 +25,7 @@ The camera poses are represented by two arrays of **Platform** and **Image** str
 
 The array of platforms contains one element for each camera (central or non-central) used in the project. A **Platform** is represented by two arrays of **Camera** and **Pose** structures. The array of cameras contains only one camera in the case of a central camera, or multiple cameras for representing a non-central camera. For the non-central case, each camera should contain along with the camera matrix also the pose relative to the platform.
 
-The array of images contains one element for each undistorted image contained by the project. An **Image** contains the image file name, plus three IDs representing the *platformID*, *camraID* and *poseID* indices into the corresponding platform, camera and pose arrays. Images with missing calibration can be representing by filling *poseID* with *NO_ID* special value.
+The array of images contains one element for each undistorted image contained by the project. An **Image** contains the image file name, plus three IDs representing the *platformID*, *cameraID* and *poseID* indices into the corresponding platform, camera and pose arrays. Images with missing calibration can be representing by filling *poseID* with *NO_ID* special value.
 
 The sparse point-cloud is represented as an array of points, each one containing the position, the list of image IDs seeing it, and optionally the color and normal.
 
