@@ -92,6 +92,7 @@ cd openMVG_build
 cmake -DCMAKE_BUILD_TYPE=RELEASE . ../openMVG/src/ -DCMAKE_INSTALL_PREFIX=$main_path/openMVG_build/openMVG_install
 make
 make install
+cd ..
 
 #OpenMVS
 git clone https://github.com/cdcseacave/openMVS.git openMVS
