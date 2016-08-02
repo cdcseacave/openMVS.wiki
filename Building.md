@@ -105,9 +105,13 @@ Install dependencies, run CMake and make.
 
 ```
 #Install dependencies
-brew install opencv boost cgal eigen ceres-solver
-svn checkout svn://svn.code.sf.net/p/vcg/code/trunk/vcglib vcglib
+brew update
+brew tap homebrew/science
+brew install boost eigen opencv cgal ceres-solver
 main_path=`pwd`
+
+#VCGLib (Required)
+git clone https://github.com/cdcseacave/VCG.git vcglib
 
 #Getting the OpenMVS sources:
 git clone https://github.com/cdcseacave/openMVS.git
