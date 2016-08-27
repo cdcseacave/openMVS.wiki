@@ -2,6 +2,12 @@ Next an usage example of the available modules is presented. For this we used th
 
 All OpenMVS binaries support some command line parameters, which are explained in detail if executed with no parameters or with `-h`.
 
+@FlachyJoe contributed with a [script](https://github.com/cdcseacave/openMVS_sample/blob/master/MvgMvs_Pipeline.py) which automates the process of running OpenMVG and OpenMVS in a single command line. Same results as bellow can be obtained by running:
+
+```
+python MvgMvs_Pipeline.py <images_folder> <output_folder>
+```
+
 ## Convert scene from OpenMVG
 
 After reconstructing the scene, OpenMVG will generate by default the `sfm_data.bin` file containing camera poses and the sparse point-cloud. Using the exporter tool, we convert it to the OpenMVS project `scene.mvs`:
