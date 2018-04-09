@@ -114,11 +114,6 @@ brew tap homebrew/science
 brew install boost eigen opencv cgal ceres-solver
 main_path=`pwd`
 
-# Install GCC to avoid Clang building issues
-brew install gcc
-# Set GCC as compiler used by openMVS building process
-export CXX=g++-7 CC=gcc-7
-
 #VCGLib (Required)
 git clone https://github.com/cdcseacave/VCG.git vcglib
 
