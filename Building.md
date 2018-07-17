@@ -114,7 +114,6 @@ Install dependencies, run CMake and make.
 ```
 #Install dependencies
 brew update
-brew tap homebrew/science
 brew install boost eigen opencv cgal ceres-solver
 main_path=`pwd`
 
