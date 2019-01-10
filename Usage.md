@@ -10,7 +10,7 @@ python MvgMvs_Pipeline.py <images_folder> <output_folder>
 
 ## Convert scene from OpenMVG
 
-After reconstructing the scene, OpenMVG will generate by default the `sfm_data.bin` file containing camera poses and the sparse point-cloud. Using the exporter tool, we convert it to the OpenMVS project `scene.mvs`:
+After reconstructing the scene, OpenMVG will generate by default the `sfm_data.bin` file containing camera poses and the sparse point-cloud. Using the exporter tool provided by OpenMVG, we convert it to the OpenMVS project `scene.mvs`:
 
 ```
 openMVG_main_openMVG2openMVS -i sfm_data.bin -o scene.mvs
