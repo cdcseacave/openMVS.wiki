@@ -13,8 +13,10 @@ python MvgMvs_Pipeline.py <images_folder> <output_folder>
 After reconstructing the scene, OpenMVG will generate by default the `sfm_data.bin` file containing camera poses and the sparse point-cloud. Using the exporter tool provided by OpenMVG, we convert it to the OpenMVS project `scene.mvs`:
 
 ```
-openMVG_main_openMVG2openMVS -i sfm_data.bin -o scene.mvs
+openMVG_main_openMVG2openMVS -i sfm_data.bin -o scene.mvs -d scene_undistorted_images
 ```
+
+The directory made with the -d switch will store the undistorted images. 
 
 To import a scene reconstructed by OpenMVG using the old `.json` ASCII format run the following:
 
