@@ -74,3 +74,9 @@ TextureMesh scene_dense_mesh.mvs
 The obtained mesh plus texture:
 
 ![textured mesh](https://github.com/cdcseacave/openMVS_sample/blob/master/scene_dense_mesh_texture.jpg)
+
+## Exporting and Viewing Results
+
+Each of the above commands also writes a .ply file that can be used with many third-party tools. 
+
+MVS comes with a viewer program, named Viewer, which can view any .mvs file created by openMVS, and also .ply and .obj files. The viewer expects the input file either on the command line or to drag and drop it after it is started. 
