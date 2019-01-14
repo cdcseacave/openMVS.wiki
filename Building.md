@@ -45,8 +45,9 @@ git clone https://github.com/cdcseacave/openMVS.git src
 mkdir build
 cd build
 
-#Run CMake, where VCPKG_ROOT environment variable points to the root of vcpkg installation:
-cmake . ..\src -G "Visual Studio 15 2017 Win64" -DCMAKE_TOOLCHAIN_FILE=%VCPKG_ROOT%\scripts\buildsystems\vcpkg.cmake -DVCPKG_TARGET_TRIPLET=x64-windows -DVCG_ROOT="..\VCG"
+#Run CMake, where VCPKG_ROOT environment variable points to the root of vcpkg installation,
+#    and VCG_ROOT environment variable points to the root of VCG, e.g. C:\MyDev\OpenMVS\VCG
+cmake . ..\src -G "Visual Studio 15 2017 Win64" -DCMAKE_TOOLCHAIN_FILE=%VCPKG_ROOT%\scripts\buildsystems\vcpkg.cmake -DVCPKG_TARGET_TRIPLET=x64-windows
 
 #Open the solution in MSVC and build it
 ```
