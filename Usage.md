@@ -2,7 +2,7 @@ Next an usage example of the available modules is presented. For this we used th
 
 All OpenMVS binaries support some command line parameters, which are explained in detail if executed with no parameters or with `-h`.
 
-@FlachyJoe contributed with a [script](https://github.com/cdcseacave/openMVS_sample/blob/master/MvgMvs_Pipeline.py) which automates the process of running OpenMVG and OpenMVS in a single command line. Same results as bellow can be obtained by running:
+@FlachyJoe contributed with a [script](https://github.com/cdcseacave/openMVS_sample/blob/master/MvgMvs_Pipeline.py) which automates the process of running OpenMVG and OpenMVS in a single command line (the OpenMVG part might be outdated). Same results as bellow can be obtained by running:
 
 ```
 python MvgMvs_Pipeline.py <images_folder> <output_folder>
@@ -18,15 +18,11 @@ openMVG_main_openMVG2openMVS -i sfm_data.bin -o scene.mvs -d scene_undistorted_i
 
 The directory made with the -d switch will store the undistorted images. 
 
-To import a scene reconstructed by OpenMVG using the old `.json` ASCII format run the following:
-
-```
-openMVG_main_openMVG2openMVS -i scene.json -o scene.mvs
-```
-
 A typical sparse point-cloud obtained by the previous steps will look like this:
 
 ![sparse point-cloud](https://github.com/cdcseacave/openMVS_sample/blob/master/Sparse.jpg)
+
+`Viewer` module can be used to visualize any `MVS` project file or `PLY`/`OBJ` file. The viewer expects the input file either on the command line or to drag & drop it inside the viewer window. `Viewer` is used to create all the screenshots below.
 
 ## Dense Point-Cloud Reconstruction (optional)
 
@@ -65,20 +61,30 @@ The mesh before and after refinement:
 ![rough mesh](https://github.com/cdcseacave/openMVS_sample/blob/master/scene_mesh.jpg)
 ![refined mesh](https://github.com/cdcseacave/openMVS_sample/blob/master/scene_mesh_refine.jpg)
 
+Similarly, the rough mesh obtained from the dense point-cloud can be refined:
+
+```
+RefineMesh scene_dense_mesh.mvs --max-face-area 16
+```
+
+The mesh before and after refinement:
+
+![rough mesh](https://github.com/cdcseacave/openMVS_sample/blob/master/scene_dense_mesh.jpg)
+![refined mesh](https://github.com/cdcseacave/openMVS_sample/blob/master/scene_dense_mesh_refine.jpg)
 ## Mesh Texturing
 
 The mesh obtained in the previous steps is used as the input of the mesh texturing module:
 
 ```
-TextureMesh scene_dense_mesh.mvs
+TextureMesh scene_dense_mesh_refine.mvs
 ```
 
 The obtained mesh plus texture:
 
-![textured mesh](https://github.com/cdcseacave/openMVS_sample/blob/master/scene_dense_mesh_texture.jpg)
+![textured mesh](https://github.com/cdcseacave/openMVS_sample/blob/master/scene_dense_mesh_refine_texture.jpg)
+
+Note that the triangles textured in orange (default) are not visible in any of the input images, and can be colored differently or removed.
 
 ## Exporting and Viewing Results
 
-Each of the above commands also writes a .ply file that can be used with many third-party tools. 
-
-MVS comes with a viewer program, named Viewer, which can view any .mvs file created by openMVS, and also .ply and .obj files. The viewer expects the input file either on the command line or to drag and drop it after it is started. 
+Each of the above commands also writes a .ply file that can be used with many third-party tools. Alternatively, `Viewer` can be used to export the `MVS` projects to `PLY` or `OBJ` formats.
