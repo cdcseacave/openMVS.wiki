@@ -1,8 +1,8 @@
-Next an usage example of the available modules is presented. For this we used the [Sceaux Castle](https://github.com/openMVG/ImageDataset_SceauxCastle) images and [OpenMVG](https://github.com/openMVG/openMVG) pipeline to recover camera positions and the sparse point-cloud. Please note that all output presented here is the original output obtained automatically by the OpenMVS pipeline, with no manual manipulation of the results. The complete example (including Windows x64 binary for the modules) can be found at [OpenMVS_sample](https://github.com/cdcseacave/openMVS_sample).
+Next an usage example of the available modules is presented. For this we used the [Sceaux Castle](https://github.com/openMVG/ImageDataset_SceauxCastle) images and [OpenMVG](https://github.com/openMVG/openMVG) pipeline to recover camera positions and the sparse point-cloud. Please note that all output presented here is the original output obtained automatically by the `OpenMVS` pipeline, with no manual manipulation of the results. The complete example (including Windows x64 binary for the modules) can be found at [OpenMVS_sample](https://github.com/cdcseacave/openMVS_sample).
 
-All OpenMVS binaries support some command line parameters, which are explained in detail if executed with no parameters or with `-h`.
+All `OpenMVS` binaries support some command line parameters, which are explained in detail if executed with no parameters or with `-h`.
 
-@FlachyJoe contributed with a [script](https://github.com/cdcseacave/openMVS_sample/blob/master/MvgMvs_Pipeline.py) which automates the process of running OpenMVG and OpenMVS in a single command line (the OpenMVG part might be outdated). Same results as bellow can be obtained by running:
+@FlachyJoe contributed with a [script](https://github.com/cdcseacave/openMVS_sample/blob/master/MvgMvs_Pipeline.py) which automates the process of running `OpenMVG` and `OpenMVS` in a single command line (the `OpenMVG` part might be outdated). Same results as bellow can be obtained by running:
 
 ```
 python MvgMvs_Pipeline.py <images_folder> <output_folder>
@@ -10,7 +10,7 @@ python MvgMvs_Pipeline.py <images_folder> <output_folder>
 
 ## Convert scene from OpenMVG
 
-After reconstructing the scene, OpenMVG will generate by default the `sfm_data.bin` file containing camera poses and the sparse point-cloud. Using the exporter tool provided by OpenMVG, we convert it to the OpenMVS project `scene.mvs`:
+After reconstructing the scene, `OpenMVG` will generate by default the `sfm_data.bin` file containing camera poses and the sparse point-cloud. Using the exporter tool provided by `OpenMVG`, we convert it to the `OpenMVS` project `scene.mvs`:
 
 ```
 openMVG_main_openMVG2openMVS -i sfm_data.bin -o scene.mvs -d scene_undistorted_images
@@ -23,6 +23,8 @@ A typical sparse point-cloud obtained by the previous steps will look like this:
 ![sparse point-cloud](https://github.com/cdcseacave/openMVS_sample/blob/master/Sparse.jpg)
 
 `Viewer` module can be used to visualize any `MVS` project file or `PLY`/`OBJ` file. The viewer expects the input file either on the command line or to drag & drop it inside the viewer window. `Viewer` is used to create all the screenshots below.
+
+The output of each `OpenMVS` module is displayed by default both on the console and stored in a `LOG` file. Example of the generated `LOG` files can also be found at [OpenMVS_sample](https://github.com/cdcseacave/openMVS_sample).
 
 ## Dense Point-Cloud Reconstruction (optional)
 
