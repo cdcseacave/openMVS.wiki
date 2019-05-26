@@ -89,4 +89,4 @@ Note that the triangles textured in orange (default) are not visible in any of t
 
 ## Exporting and Viewing Results
 
-Each of the above commands also writes a .ply file that can be used with many third-party tools. Alternatively, `Viewer` can be used to export the `MVS` projects to `PLY` or `OBJ` formats.
+Each of the above commands also writes a `PLY` file that can be used with many third-party tools. Alternatively, `Viewer` can be used to export the `MVS` projects to `PLY` or `OBJ` formats.
