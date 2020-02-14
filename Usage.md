@@ -2,10 +2,10 @@ Next a usage example of the available modules is presented. For this we used the
 
 All `OpenMVS` binaries support some command line parameters, which are explained in detail if executed with no parameters or with `-h`.
 
-@FlachyJoe contributed with a [script](https://github.com/cdcseacave/openMVS_sample/blob/master/MvgMvs_Pipeline.py) which automates the process of running `OpenMVG` and `OpenMVS` in a single command line (the `OpenMVG` part might be outdated). Same results as below can be obtained by running:
+@FlachyJoe contributed with a [script](https://github.com/cdcseacave/openMVS/blob/master/MvgMvsPipeline.py) which automates the process of running `OpenMVG` and `OpenMVS` in a single command line. Same results as below can be obtained by running:
 
 ```
-python MvgMvs_Pipeline.py <images_folder> <output_folder>
+python MvgMvsPipeline.py <images_folder> <output_folder>
 ```
 
 ## Convert scene from OpenMVG
