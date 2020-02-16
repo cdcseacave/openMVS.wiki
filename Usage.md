@@ -28,7 +28,7 @@ The output of each `OpenMVS` module is displayed by default both on the console 
 
 ## Dense Point-Cloud Reconstruction (optional)
 
-If there are missing scene parts, the dense reconstruction module can recover them by estimating a dense point-cloud:
+If scene parts are missing, the dense reconstruction module can recover them by estimating a dense point-cloud, employing by default a Patch-Match approach:
 
 ```
 DensifyPointCloud scene.mvs
@@ -37,6 +37,13 @@ DensifyPointCloud scene.mvs
 The obtained dense point-cloud (please note the vertex colors are roughly estimated only for visualization, they do not contribute farther down the pipeline):
 
 ![dense point-cloud](https://github.com/cdcseacave/openMVS_sample/blob/master/scene_dense.jpg)
+
+Alternatively, the dense reconstruction module can estimate a dense point-cloud using Semi-Global Matching, in two steps: fist estimating disparity-maps between all valid image pairs, followed by a second step fusing them in the final point-cloud:
+
+```
+DensifyPointCloud scene.mvs --fusion-mode -1
+DensifyPointCloud scene.mvs --fusion-mode -2
+```
 
 ## Rough Mesh Reconstruction
 
