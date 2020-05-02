@@ -65,7 +65,7 @@ sudo apt-get -y install build-essential git mercurial cmake libpng-dev libjpeg-d
 main_path=`pwd`
 
 #Eigen (Required)
-hg clone https://bitbucket.org/eigen/eigen#3.2
+git clone https://gitlab.com/libeigen/eigen.git --branch 3.2
 mkdir eigen_build && cd eigen_build
 cmake . ../eigen
 make && sudo make install
