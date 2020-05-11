@@ -38,7 +38,7 @@ The obtained dense point-cloud (please note the vertex colors are roughly estima
 
 ![dense point-cloud](https://github.com/cdcseacave/openMVS_sample/blob/master/scene_dense.jpg)
 
-Alternatively, the dense reconstruction module can estimate a dense point-cloud using Semi-Global Matching, in two steps: fist estimating disparity-maps between all valid image pairs, followed by a second step fusing them in the final point-cloud:
+Alternatively, the dense reconstruction module can estimate a dense point-cloud using Semi-Global Matching (SGM), in two steps: fist estimating disparity-maps between all valid image pairs, followed by a second step fusing them in the final point-cloud:
 
 ```
 DensifyPointCloud scene.mvs --fusion-mode -1
