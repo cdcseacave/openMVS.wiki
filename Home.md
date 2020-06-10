@@ -20,6 +20,19 @@ See the [[building|Building]] page.
 
 See the [copyright](https://github.com/cdcseacave/openMVS/blob/master/COPYRIGHT.md) file.
 
+## Citation
+
+If you use this project for your research, please cite:
+
+```
+@Unpublished{openmvs2020,
+    author = {Cernea, Dan},
+    title = {{OpenMVS}: Multi-View Stereo Reconstruction Library},
+    year = {2020},
+    url = {https://cdcseacave.github.io/openMVS}
+}
+```
+
 ## Contact
 
 openmvs[AT]googlegroups.com
