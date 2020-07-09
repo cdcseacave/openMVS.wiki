@@ -3,7 +3,7 @@ Dependencies
 ------------
 
 *OpenMVS* relies on a number of open source libraries, some of which are optional. For details on customizing the build process, see the compilation instructions.
-* [Eigen](http://eigen.tuxfamily.org) version 3.2
+* [Eigen](http://eigen.tuxfamily.org) version 3.2 (or higher on Windows only)
 * [OpenCV](http://opencv.org) version 2.4 or higher
 * [Ceres](http://ceres-solver.org) version 1.10 or higher
 * [CGAL](http://www.cgal.org) version 4.2 or higher
@@ -33,7 +33,7 @@ cd OpenMVS
 
 #Get and install dependencies using vcpkg;
 #choose the desired triplet, like "x64-windows", by setting the VCPKG_DEFAULT_TRIPLET environment variable or by specifying it after each package:
-vcpkg install zlib boost eigen3 ceres opencv cgal glew glfw3
+vcpkg install zlib boost-iostreams boost-program-options boost-system boost-serialization eigen3 cgal[core] opencv glew glfw3
 
 #Get VCGLib (Required):
 git clone https://github.com/cdcseacave/VCG.git
@@ -45,9 +45,8 @@ git clone https://github.com/cdcseacave/openMVS.git src
 mkdir build
 cd build
 
-#Run CMake, where VCPKG_ROOT environment variable points to the root of vcpkg installation,
-#    and VCG_ROOT environment variable points to the root of VCG, e.g. C:\MyDev\OpenMVS\VCG
-cmake . ..\src -G "Visual Studio 15 2017 Win64" -DCMAKE_TOOLCHAIN_FILE=%VCPKG_ROOT%\scripts\buildsystems\vcpkg.cmake -DVCPKG_TARGET_TRIPLET=x64-windows
+#Run CMake, where VCPKG_ROOT environment variable points to the root of vcpkg installation:
+cmake . ..\src -G "Visual Studio 15 2017 Win64" -DCMAKE_TOOLCHAIN_FILE=%VCPKG_ROOT%\scripts\buildsystems\vcpkg.cmake -DVCPKG_TARGET_TRIPLET=x64-windows -DVCG_ROOT="..\VCG"
 
 #Open the solution in MSVC and build it
 ```
@@ -61,7 +60,7 @@ Linux compilation
 ```
 #Prepare and empty machine for building:
 sudo apt-get update -qq && sudo apt-get install -qq
-sudo apt-get -y install build-essential git mercurial cmake libpng-dev libjpeg-dev libtiff-dev libglu1-mesa-dev libxmu-dev libxi-dev
+sudo apt-get -y install git cmake libpng-dev libjpeg-dev libtiff-dev libglu1-mesa-dev
 main_path=`pwd`
 
 #Eigen (Required)
@@ -83,7 +82,7 @@ sudo apt-get -y install libcgal-dev libcgal-qt5-dev
 #VCGLib (Required)
 git clone https://github.com/cdcseacave/VCG.git vcglib
 
-#Ceres (Required)
+#Ceres (Optional)
 sudo apt-get -y install libatlas-base-dev libsuitesparse-dev
 git clone https://ceres-solver.googlesource.com/ceres-solver ceres-solver
 mkdir ceres_build && cd ceres_build
@@ -115,8 +114,11 @@ Install dependencies, run CMake and make.
 ```
 #Install dependencies
 brew update
-brew install boost eigen opencv cgal ceres-solver
+brew install boost eigen opencv cgal
 main_path=`pwd`
+
+#GLFW3 (Optional)
+brew install glew glfw3
 
 #VCGLib (Required)
 git clone https://github.com/cdcseacave/VCG.git vcglib
@@ -137,4 +139,25 @@ xcodebuild -configuration Release
 
 #Install OpenMVS library (optional):
 make && sudo make install
+```
+
+-------------------
+Library usage
+-------------------
+
+In order to use *OpenMVS* as a third-party libray in your project, first compile it as described above or simply use `vcpgk`:
+```
+vcpkg install openmvs
+```
+
+And inside your project CMake script, use:
+```
+find_package(OpenMVS)
+if(OpenMVS_FOUND)
+	include_directories(${OpenMVS_INCLUDE_DIRS})
+	add_definitions(${OpenMVS_DEFINITIONS})
+endif()
+
+add_executable(your_project source_code.cpp)
+target_link_libraries(your_project PRIVATE OpenMVS::MVS)
 ```
