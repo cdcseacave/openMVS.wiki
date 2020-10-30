@@ -7,6 +7,22 @@ All `OpenMVS` binaries support some command line parameters, which are explained
 ```
 python MvgMvsPipeline.py <images_folder> <output_folder>
 ```
+On some Linux distributions, Python 3 must be specified to run the script successfully, this can be done by running:
+
+```
+python3 MvgMvsPipeline.py <images_folder> <output_folder>
+```
+Option can be passed to command lines to change default settings in each step as follows:
+
+```
+python3 MvgMvsPipeline.py <images_folder> <output_folder> --1 p HIGH n 8 --2 n ANNL2
+```
+Where --1 refer to the first step (openMVG_main_ComputeFeatures),p refers to describerPreset option which HIGH was chosen, and n refers to numThreads which 8 was used. The second step indicated by --2 refers to openMVG_main_ComputeMatches,n refers to nearest_matching_method option which ANNL2 was chosen.
+
+For more information, invoke -h option as follows:
+```
+python3 MvgMvsPipeline.py -h
+```
 
 ## Convert SfM scene from OpenMVG
 
