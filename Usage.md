@@ -127,3 +127,26 @@ Note that the triangles textured in orange (default) are not visible in any of t
 ## Exporting and Viewing Results
 
 Each of the above commands also writes a `PLY` file that can be used with many third-party tools. Alternatively, `Viewer` can be used to export the `MVS` projects to `PLY` or `OBJ` formats.
+
+### Viewer Usage:
+
+`Viewer file.ply|file.mvs`
+
+Mouse Usage:
+
+* hold left mouse button and drag to rotate
+* hold middle mouse button and drag to move
+* scroll wheel zooms the view
+* left click to select/unselect faces and print their vertexes to stdout.
+
+Keyboard Usage:
+* _ESC_ close window (but still need _ctrl-C_ to kill program)
+* _left arrow_ move through POV from camera positions to left
+* _right arrow_ move through POV from camera positions to the right
+* _c_ hide/show camera positions
+* _e_ export to .ply file in current directory
+* _r_ reset view
+* _w_ toggle render as solid
+
+
+
