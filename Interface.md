@@ -8,7 +8,7 @@
 
 3. [VisualSFM](http://ccwu.me/vsfm) *NVM* projects are supported by *OpenMVS*.
 
-The input camera poses should contain full calibration: intrinsics and extrinsics. The instrinsics are represented as a standard calibration matrix **K** composed of the focal-lengths **fx** and **fy** and the principal point **cx** and **cy**. **K** values can be in pixes, but in order to more generic to the input images, it should be normalize by *1/MAX(width,height)* of the corresponding image. Using a normalized **K** matrix, makes the project immune to possible manual re-scaling of the images after the *SfM* process. The extrinsics represent a pose using a rotation matrix **R** and a position **C**. In order to project a 3D point **X** from word coordinates to image coordinates **K*R(X-C)** is used. All matrices are expected in row-major format.
+The input camera poses should contain full calibration: intrinsics and extrinsics. The intrinsics are represented as a standard calibration matrix **K** composed of the focal-lengths **fx** and **fy** and the principal point **cx** and **cy**. **K** values can be in pixels, but in order to be more generic to the input images, they should be normalized by *1/MAX(width,height)* of the corresponding image. Using a normalized **K** matrix, makes the project immune to possible manual re-scaling of the images after the *SfM* process. The extrinsics represent a pose using a rotation matrix **R** and a position **C**. In order to project a 3D point **X** from world coordinates to image coordinates **K*R(X-C)** is used. All matrices are expected in row-major format.
 
 *OpenMVS* supports central and non-central cameras. In order to accomplish this, the following structure is used:
 
