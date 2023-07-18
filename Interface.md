@@ -17,14 +17,14 @@ The input camera poses should contain full calibration: intrinsics and extrinsic
 *OpenMVS* supports central and non-central cameras. In order to accomplish this, the following structure is used:
 
 - Platforms
- - Cameras
- - Poses
+  - Cameras
+  - Poses
 - Images
- - fileName
- - platformID
- - cameraID
- - poseID
- - ID
+  - fileName
+  - platformID
+  - cameraID
+  - poseID
+  - ID
 
 The camera poses are represented by two arrays of **Platform** and **Image** structures.
 
