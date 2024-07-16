@@ -108,7 +108,7 @@ The obtained mesh:
 The mesh obtained either from the sparse or dense point-cloud can be further refined to recover all fine details or even bigger missing parts. Next the rough mesh obtained only from the sparse point-cloud is refined:
 
 ```
-RefineMesh scene_mesh.mvs -m scene_dense_mesh.ply -o scene_dense_mesh_refine.mvs
+RefineMesh scene.mvs -m scene_mesh.ply -o scene_dense_mesh_refine.mvs
 ```
 
 The mesh before and after refinement:
@@ -119,7 +119,7 @@ The mesh before and after refinement:
 Similarly, the rough mesh obtained from the dense point-cloud can be refined:
 
 ```
-RefineMesh scene_dense_mesh.mvs -m scene_dense_mesh.ply -o scene_dense_mesh_refine.mvs --scales 1 --max-face-area 16
+RefineMesh scene_dense.mvs -m scene_dense_mesh.ply -o scene_dense_mesh_refine.mvs --scales 1 --max-face-area 16
 ```
 
 The mesh before and after refinement:
@@ -131,7 +131,7 @@ The mesh before and after refinement:
 The mesh obtained in the previous steps is used as the input of the mesh texturing module:
 
 ```
-TextureMesh scene_dense_mesh_refine.mvs -m scene_dense_mesh_refine.ply -o scene_dense_mesh_refine_texture.mvs
+TextureMesh scene_dense.mvs -m scene_dense_mesh_refine.ply -o scene_dense_mesh_refine_texture.mvs
 ```
 
 The obtained mesh plus texture:
