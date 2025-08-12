@@ -29,7 +29,7 @@ If you use this project for your research, please cite:
     author = {Cernea, Dan},
     title = {{OpenMVS}: Multi-View Stereo Reconstruction Library},
     year = {2020},
-    url = {https://cdcseacave.github.io/openMVS}
+    url = {https://cdcseacave.github.io}
 }
 ```
 
