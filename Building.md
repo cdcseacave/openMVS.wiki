@@ -8,7 +8,6 @@ Dependencies
 * [Ceres](http://ceres-solver.org) version 1.10 or higher (optional)
 * [CGAL](http://www.cgal.org) version 4.2 or higher
 * [Boost](http://www.boost.org) version 1.56 or higher
-* [VCG](http://vcglib.net/)
 * [CUDA](https://developer.nvidia.com/cuda-downloads) (optional)
 * [GLFW](http://www.glfw.org) (optional)
 
@@ -23,9 +22,15 @@ Required tools:
 
 The dependencies can be fetched and built automatically using `vcpkg` on all major platform, by setting the environment variable `VCPKG_ROOT` to point to its path or by using the `cmake` parameter `-DCMAKE_TOOLCHAIN_FILE=[path to vcpkg]/scripts/buildsystems/vcpkg.cmake`.
 
-The latest pre-built stable binaries can be download from [here](https://github.com/cdcseacave/openMVS_sample/releases/latest).
+Pre-built stable binaries for every supported platform (Windows x64, Windows x64 with CUDA, Ubuntu x64 and macOS arm64) are published with each tagged release on the [OpenMVS releases page](https://github.com/cdcseacave/openMVS/releases/latest).
 
 ```
+#Install necesary system packages, for ex. on Debian OS:
+#  The libav*-dev / libsw*-dev packages provide system FFmpeg, which the bundled
+#  ports/opencv4 overlay links against (via pkg-config) so OpenCV's videoio can
+#  videoio uses Media Foundation / DirectShow (Windows) or AVFoundation (macOS).
+sudo apt install git cmake autoconf autoconf-archive automake libtool bison gfortran pkg-config libxi-dev libx11-dev libxft-dev libxtst-dev libxext-dev libxrandr-dev libxinerama-dev libxcursor-dev xorg-dev libgl-dev libglu1-mesa-dev nasm libavcodec-dev libavformat-dev libavutil-dev libswscale-dev libswresample-dev
+
 #Clone OpenMVS
 git clone --recurse-submodules https://github.com/cdcseacave/openMVS.git
 
@@ -63,4 +68,50 @@ endif()
 
 add_executable(your_project source_code.cpp)
 target_link_libraries(your_project PRIVATE OpenMVS::MVS)
+```
+
+-------------------
+Python API
+-------------------
+
+The Python API can be enable by setting the `OpenMVS_USE_PYTHON` option to `ON` when running `cmake`. The bindings are exposed by the `pyOpenMVS` extension module itself, and the install step also places an `openmvs` package wrapper next to it. Use `import openmvs as omvs` if you are importing the installed package wrapper; on Windows the wrapper adds the CUDA and co-located DLL search paths before re-exporting the same API.
+
+Use `import pyOpenMVS as omvs` if you are importing the extension module directly from the build or install location.
+
+Example:
+```
+import openmvs as omvs
+
+def run_mvs():
+    # set the working folder; all files used next are relative to this folder (optional)
+    omvs.set_working_folder("folder/containing/the/scene")
+    # create an empty scene
+    scene = omvs.Scene()
+    # load a MVS scene from a file
+    if not scene.load("scene.mvs"):
+        print("ERROR: scene could not be loaded")
+        return
+    # estimate depth-maps and fuse them into a point-cloud
+    if not scene.dense_reconstruction():
+        print("ERROR: could not dense reconstruct the scene")
+        return
+    scene.save_pointcloud("pointcloud.ply")
+    # reconstruct a mesh from the point-cloud
+    if not scene.reconstruct_mesh():
+        print("ERROR: could not reconstruct the mesh for this scene")
+        return
+    scene.save_mesh("mesh.ply")
+    # refine the mesh using gradient descent optimization (optional)
+    if not scene.refine_mesh():
+        print("ERROR: could not refine the mesh for this scene")
+        return
+    scene.save_mesh("refined_mesh.ply")
+    # texture the mesh using the input images
+    if not scene.texture_mesh():
+        print("ERROR: could not texture the mesh for this scene")
+        return
+    scene.save_mesh("textured_mesh.ply")
+
+if __name__ == "__main__":
+    run_mvs()
 ```

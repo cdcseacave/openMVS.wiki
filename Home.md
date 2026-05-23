@@ -5,7 +5,7 @@
 
 ## Introduction
 
-[OpenMVS (Multi-View Stereo)](https://github.com/cdcseacave/openMVS) is a library for computer-vision scientists and especially targeted to the Multi-View Stereo reconstruction community. While there are mature and complete open-source projects targeting Structure-from-Motion pipelines (like [OpenMVG](https://github.com/openMVG/openMVG)) which recover camera poses and a sparse 3D point-cloud from an input set of images, there are none addressing the last part of the photogrammetry chain-flow. *OpenMVS* aims at filling that gap by providing a complete set of algorithms to recover the full surface of the scene to be reconstructed. The input is a set of camera poses plus the sparse point-cloud and the output is a textured mesh. The main topics covered by this project are:
+[OpenMVS (Multi-View Stereo)](https://github.com/cdcseacave/openMVS) is a library for computer-vision scientists, targeted to the photogrammetry and Multi-View Stereo reconstruction community. It takes the camera poses and the sparse point-cloud recovered by a Structure-from-Motion solution and densifies, meshes, refines and textures the scene. Projects calibrated by [OpenMVG](https://github.com/openMVG/openMVG), [COLMAP](https://colmap.github.io), Agisoft *Metashape* / Bentley *iTwin Capture Modeler* and [Polycam](https://poly.cam) can be imported directly. The main topics covered by this project are:
 
 - **dense point-cloud reconstruction** for obtaining a complete and accurate as possible point-cloud
 - **mesh reconstruction** for estimating a mesh surface that explains the best the input point-cloud
